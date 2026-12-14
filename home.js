@@ -21,12 +21,14 @@
   // the amber eyebrow 4.5:1. From tools/kept-palettes.json in the Boxstack repository.
   var SKIES = [
     "0D14211FC8DE8AD93A3F92F59B6BF2DE6FD61FC8DE8AD93A3F92F59B6BF2DE6FD6",
-    "433705FFD83DFFD83DFFD83DE0B230E0B230E0B230825D16825D16D39632FDFF76",
     "1A1A2EE53935F4511EFB8C00FDD8357CB34243A04700ACC11E88E55E35B18E24AA",
     "2D1B4EFF71CEFF71CEFF71CE01CDFE01CDFE01CDFEB967FFB967FF05FFA1FFFB96",
-    "161616E6E6E6D0D0D0BBBBBBA6A6A69191917C7C7C686868555555C4C4C49C9C9C",
     "490405FF8A80FF5252F44336E53935D32F2FC62828B71C1CEF5350E57373FFCDD2",
     "3B24186F4E376F4E378B5A2BB5763AB5763AC8A27AC8A27AD9B58CEAE0CEEAE0CE",
+    "061B3E3C95D35ABBEAA6E0F73C95D35ABBEAA6E0F73C95D35ABBEAA6E0F73C95D3",
+    "0F0824663A8A7D52AFA060BDA384D0D0A0E3663A8A7D52AFA060BDA384D0D0A0E3",
+    "611E0EA73E12C04D14CC7137D95B12E87616EE8E1FF2A437F7BD57A73E12C04D14",
+    "2D0B228B275896386AB3447BD1629CEE90CC8B275896386AB3447BD1629CEE90CC",
   ];
 
   function deal(not) {
@@ -266,44 +268,46 @@
     }
 
     // --- drawing
-    function box(x, y, size, colour, alpha, shown) {
-      ctx.globalAlpha = alpha === undefined ? 1 : alpha;
-      ctx.fillStyle = colour;
-      if (shown < 5) {                              // pulled back on a tall tower: too small for detail
-        ctx.fillRect(x + size * 0.05, y + size * 0.05, size * 0.9, size * 0.9);
-        ctx.globalAlpha = 1;
-        return;
+    // The game's crate (CargoMaterial): a smooth cartoon box, matte. A flat face of its colour, its
+    // corners a touch round, on a darker foot (its colour at 70%), a little air round it and a
+    // shadow down and right, away from the light at the top left. Nothing is drawn on the face. The
+    // foot and shadow fade out as the box is drawn smaller, as the game's do. [w] lets a hull
+    // course use it.
+    function box(x, y, size, colour, alpha, shown, w) {
+      w = w || size;
+      var a = alpha === undefined ? 1 : alpha;
+      var inset = size * 0.03, r = size * 0.10, bw = w - inset * 2, bh = size - inset * 2;
+      var light = Math.max(0, Math.min(1, (shown - 9) / 5));
+      ctx.globalAlpha = a;
+      if (light > 0) {
+        var drop = size * 0.012 * 0.70710677;
+        ctx.fillStyle = "rgba(0,0,0," + 0.32 * light + ")";
+        rounded(x + inset + drop, y + inset + drop, bw, bh, r); ctx.fill();
+        ctx.fillStyle = shade(colour, 1 - 0.30 * light);
+        rounded(x + inset, y + inset, bw, bh, r); ctx.fill();
       }
-      var inset = size * 0.05, s = size - inset * 2, r = size * 0.14;
-      rounded(x + inset, y + inset, s, s, r); ctx.fill();
-      ctx.save(); rounded(x + inset, y + inset, s, s, r); ctx.clip();
-      ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fillRect(x, y + inset, size, size * 0.11);
-      ctx.fillStyle = "rgba(0,0,0,0.26)"; ctx.fillRect(x, y + size - inset - size * 0.15, size, size * 0.15);
-      ctx.fillStyle = "rgba(0,0,0,0.10)";
-      ctx.fillRect(x + size * 0.36, y + size * 0.2, Math.max(1, size * 0.03), size * 0.55);
-      ctx.fillRect(x + size * 0.61, y + size * 0.2, Math.max(1, size * 0.03), size * 0.55);
-      ctx.restore();
+      ctx.fillStyle = colour;
+      rounded(x + inset, y + inset, bw, bh - size * 0.04 * light, r); ctx.fill();
       ctx.globalAlpha = 1;
+    }
+    function shade(hex, f) {
+      var n = parseInt(hex.slice(1), 16);
+      return "rgb(" + Math.round(((n >> 16) & 255) * f) + "," + Math.round(((n >> 8) & 255) * f) + "," + Math.round((n & 255) * f) + ")";
     }
     function rounded(x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
       ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
+    // The crane's beam, as the game draws it: a rounded bar of matte amber, its underside in
+    // shade, and the faint glow of its lamp under it.
     function rail() {
-      var h = 0.55 * c, g = ctx.createLinearGradient(0, railY, 0, railY + h);
-      g.addColorStop(0, "#F3C877"); g.addColorStop(0.45, "#E0A83C"); g.addColorStop(1, "#8A6420");
-      ctx.fillStyle = g; rounded(0.15 * c, railY, W - 0.3 * c, h, h * 0.3); ctx.fill();
-      ctx.save(); rounded(0.15 * c, railY, W - 0.3 * c, h, h * 0.3); ctx.clip();
-      ctx.fillStyle = "rgba(20,24,31,0.85)";
-      [0.15 * c, W - 1.75 * c].forEach(function (start) {
-        for (var i = 0; i < 4; i++) {
-          var sx = start + i * 0.42 * c;
-          ctx.beginPath(); ctx.moveTo(sx, railY + h); ctx.lineTo(sx + 0.2 * c, railY + h);
-          ctx.lineTo(sx + 0.42 * c, railY); ctx.lineTo(sx + 0.22 * c, railY); ctx.closePath(); ctx.fill();
-        }
-      });
-      ctx.restore();
+      var h = 0.55 * c, x = 0.15 * c, w = W - 0.3 * c;
+      var bloom = ctx.createLinearGradient(0, railY + h, 0, railY + h * 3);
+      bloom.addColorStop(0, "rgba(224,168,60,0.22)"); bloom.addColorStop(1, "rgba(224,168,60,0)");
+      ctx.fillStyle = bloom; ctx.fillRect(x, railY + h, w, h * 2);
+      ctx.fillStyle = "#A1792B"; rounded(x, railY, w, h, h / 2); ctx.fill();
+      ctx.fillStyle = "#E0A83C"; rounded(x, railY, w, h * 0.65, h * 0.65 / 2); ctx.fill();
     }
     // The balance bar: filled from the middle toward the side the tower leans, as far as it leans,
     // in the colour of the risk. Square against the centre, rounded only at the far end.
@@ -357,10 +361,8 @@
     function legs() {
       var w = 0.34 * c, from = railY + 0.4 * c, bottom = H;
       [0.3 * c, W - 0.3 * c - w].forEach(function (x) {
-        var g = ctx.createLinearGradient(x, 0, x + w, 0);
-        g.addColorStop(0, "#8A6420"); g.addColorStop(0.5, "#C98F2C"); g.addColorStop(1, "#8A6420");
-        ctx.fillStyle = g;
-        ctx.fillRect(x, from, w, bottom - from);
+        ctx.fillStyle = "#A1792B"; ctx.fillRect(x, from, w, bottom - from);
+        ctx.fillStyle = "#C98F2C"; ctx.fillRect(x, from, w * 0.65, bottom - from);
         ctx.strokeStyle = "rgba(20,24,31,0.55)"; ctx.lineWidth = Math.max(1, c * 0.035);
         for (var y = from + 0.3 * c; y < bottom; y += 0.9 * c) {
           ctx.beginPath(); ctx.moveTo(x + 1, y); ctx.lineTo(x + w - 1, y + 0.45 * c);
@@ -374,22 +376,17 @@
         ctx.strokeStyle = "#C8CFDC"; ctx.lineWidth = Math.max(1.2, c * 0.05);
         ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, cableTo); ctx.stroke();
       }
-      ctx.fillStyle = "#C98F2C"; rounded(x - w / 2, y, w, h, h * 0.3); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.fillRect(x - w / 2 + 2, y + 1, w - 4, Math.max(1, h * 0.18));
+      ctx.fillStyle = "#A1792B"; rounded(x - w / 2, y, w, h, h * 0.3); ctx.fill();
+      ctx.fillStyle = "#E0A83C"; rounded(x - w / 2, y, w, h * 0.7, h * 0.3); ctx.fill();
     }
-    function hull() {
-      var courses = [8, 6, 4], ch = 0.78 * c;
+    // The boat, built of the same boxes as the cargo, as in the game: its courses 8, 6, 4 and 2
+    // wide, ramped from deck grey down to hull dark, and no portholes.
+    function hull(scale) {
+      var courses = [8, 6, 4, 2];
       courses.forEach(function (n, i) {
-        var w = n * c, x = x0 + (COLS * c - w) / 2, y = deckY + i * ch;
-        ctx.fillStyle = i === 0 ? "#6B7B8C" : i === 1 ? "#586778" : "#46535F";
-        rounded(x + 1, y, w - 2, ch - 2, ch * 0.18); ctx.fill();
-        ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fillRect(x + 3, y, w - 6, Math.max(1, ch * 0.12));
-        if (i === 1) {
-          ctx.fillStyle = "#F1C268";
-          for (var k = 0; k < 3; k++) {
-            ctx.beginPath(); ctx.arc(x + w * (0.25 + k * 0.25), y + ch * 0.45, Math.max(1.5, c * 0.07), 0, Math.PI * 2); ctx.fill();
-          }
-        }
+        var x = x0 + (COLS - n) / 2 * c, y = deckY + i * c;
+        var colour = mix("#586778", "#202B39", i / (courses.length - 1));
+        for (var k = 0; k < n; k++) box(x + k * c, y, c, colour, 1, c * scale);
       });
     }
     // The rows from..to, in the boat's own frame; scale is how big a cell is drawn, in cells.
@@ -547,7 +544,7 @@
       ctx.rotate(angle);
       ctx.scale(v.scale, v.scale);
       ctx.translate(-pivotX, -pivotY + v.lift * c);
-      hull();
+      hull(v.scale);
       // Only the rows in sight, unless the view has pulled back to all of them.
       var whole = v.scale < 1 || p === "topple";
       tower(clock, whole ? 0 : Math.floor(v.lift) - 2, whole ? grid.length : Math.ceil(v.lift) + rows + 3, v.scale);

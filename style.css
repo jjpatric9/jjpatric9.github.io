@@ -746,7 +746,7 @@ button.link[hidden] { display: none; }
 .tower {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 2px;
+  gap: 0;
   padding: 0.4rem;
   border-radius: 8px;
 }
@@ -755,20 +755,21 @@ button.link[hidden] { display: none; }
   aspect-ratio: 1;
 }
 /*
- * The game's crate at a small size (CargoMaterial in the Boxstack repository), where its
- * corrugation and castings have faded out: a flat face of its colour on a darker foot, the corner
- * posts and the top and bottom rails in shade, and a shadow down and right. Matte: nothing on it is
- * lighter than its colour, and the middle of the face is exactly that colour. The colour is the
- * element's background-color, so these layers go over it.
+ * The game's crate (CargoMaterial in the Boxstack repository): a smooth cartoon box, matte. A flat
+ * face of its colour, its corners a touch round, on a darker foot (its colour at 70%), with a
+ * little air round it and a faint shadow down and right. Nothing is drawn on the face. The colour
+ * is the element's background-color; the padding is the air (3% of the cell each side, so the gap
+ * between two crates is 6%), and the background is clipped inside it.
  */
 .tower i, .fallen i {
-  border-radius: 7%;
-  background-image:
-    linear-gradient(to top, rgba(0, 0, 0, 0.30) 0 8%, rgba(0, 0, 0, 0.10) 8% 20%, transparent 20% 93%, rgba(0, 0, 0, 0.06) 93%),
-    linear-gradient(to right, rgba(0, 0, 0, 0.14) 0 6.5%, transparent 6.5% 93.5%, rgba(0, 0, 0, 0.05) 93.5%);
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  padding: max(3%, 0.5px);
+  background-clip: content-box;
+  background-origin: content-box;
+  border-radius: 13%;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.30) 0 4.3%, transparent 4.3%);
+  filter: drop-shadow(0.5px 0.5px 0 rgba(0, 0, 0, 0.32));
 }
-.fallen i { box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35); }
+.fallen i { padding: 1.5px; }
 .tower i.gap { visibility: hidden; }
 
 /* An answered palette, marked with the answer; tapping it changes its mind. */
