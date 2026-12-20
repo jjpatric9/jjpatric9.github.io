@@ -163,7 +163,7 @@ AdMob's app-ads.txt page reports what it last found, and a crawl can be a day be
 - [x] Store links point at the live listing
 - [ ] Open every page signed out, in a private window, on a phone
 - [ ] Check `privacy.html` against the Play Data safety form line by line
-- [ ] Confirm `joshua@tallman-games.com` actually receives mail — it is the contact in the
+- [ ] Confirm `jjpatric9@gmail.com` actually receives mail — it is the contact in the
       published policy, so Play and players both use it
 
 ## Keeping the policy honest
