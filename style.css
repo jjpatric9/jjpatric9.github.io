@@ -32,7 +32,7 @@
   --ink: #1b1523;
   --ink-dim: #5f586d;
   --rule: #e3dee9;
-  --amber: #a8650b;          /* amber as text, dark enough to read on white */
+  --amber: #925708;          /* amber as text, dark enough to read on white */
   --crane: #e0a83c;          /* amber as paint: the crane, buttons */
   --crane-lit: #f3c877;
   --link: #6a35a8;
@@ -87,15 +87,6 @@ a:hover { text-decoration-thickness: 2px; }
 .narrow { max-width: 44rem; }
 .meta { color: var(--ink-dim); font-size: 0.92rem; }
 .lede { color: var(--ink-dim); font-size: 1.12rem; }
-.eyebrow {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin: 0 0 0.6rem;
-}
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
@@ -160,6 +151,7 @@ code {
   text-decoration: none;
   letter-spacing: 0.01em;
   min-height: 44px;
+  min-width: 44px;
 }
 .brand .studio-mark { height: 40px; width: auto; }
 .topbar nav { margin-left: auto; display: flex; gap: 0.25rem; }
@@ -184,7 +176,7 @@ code {
   .topbar nav a { padding: 0.55rem 0.5rem; font-size: 0.95rem; }
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-@media (max-width: 22rem) { .topbar nav a { padding: 0.55rem 0.35rem; font-size: 0.88rem; } }
+@media (max-width: 22rem) { .brand { min-width: 0; } .topbar nav a { padding: 0.55rem 0.35rem; font-size: 0.88rem; } }
 
 body.home .topbar { margin-bottom: -61px; }   /* lie over the hero rather than push it down */
 body.home .topbar.over {
@@ -222,19 +214,25 @@ body.home .topbar.clear {
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.15s ease;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); text-decoration: none; }
-.btn:active { transform: translateY(1px); box-shadow: none; }
-.btn:disabled { opacity: 0.45; cursor: default; transform: none; box-shadow: none; }
+.btn:hover { filter: brightness(1.06); text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: default; }
 .btn svg { width: 20px; height: 20px; flex: none; }
+/* The game's candy button (CandyButton in the Boxstack repository), matte: a flat face with a
+   rounded edge, lit along the top and left, on a foot of its own colour 45% darker that it sinks
+   onto when pressed. The foot hangs below the box, so the margin makes room for it. */
 .btn.primary {
-  background: linear-gradient(180deg, var(--crane-lit), var(--crane) 55%);
-  border-color: #b98325;
+  --lip: inset 2px 2px 0 rgba(255, 255, 255, 0.28), inset -2px -2px 0 rgba(0, 0, 0, 0.14);
+  background: var(--crane);
+  border: 0;
+  border-radius: 16px;
   color: #1a1206;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 0 rgba(0, 0, 0, 0.15);
+  margin-bottom: 5px;
+  box-shadow: var(--lip), 0 5px 0 #7b5c21;
 }
-.btn.primary:hover { filter: brightness(1.05); box-shadow: 0 8px 22px rgba(224, 168, 60, 0.35); }
+.btn.primary:active, .btn.primary:disabled { transform: translateY(5px); box-shadow: var(--lip), 0 0 0 #7b5c21; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* ------------------------------------------------------------------ hero
@@ -266,26 +264,22 @@ body.home .topbar.clear {
   align-self: center; padding: 3rem 0 5rem;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
-.hero .eyebrow { color: var(--crane-lit); }
 .hero h1 { color: #fff; text-wrap: balance; max-width: 30rem; }
 .hero p { color: #ddd5e8; font-size: 1.15rem; max-width: 33rem; }
 .hero .hero-intro span { display: block; }   /* one sentence to a line */
-.hero .hero-more { margin: 1.25rem 0 0; font-size: 1rem; }
+.hero .hero-more { margin: 0.6rem 0 0; font-size: 1rem; }
 .hero .hero-logo { width: min(300px, 70vw); margin: 0 0 1.75rem; color: #fff; }
 
-/* Try it here, over the two stores: the button centred over the badges. */
-.get { display: inline-flex; flex-direction: column; align-items: center; gap: 0.75rem; max-width: 100%; }
+/* Try it here, over the two stores: the button as wide as the badges under it. */
+.get { display: inline-flex; flex-direction: column; align-items: stretch; gap: 0.75rem; max-width: 100%; }
 .get .actions, .get .stores { margin: 0; }
-/* On the homepage the button is as wide as the badges under it at every width, as on a phone. */
-.hero .get { align-items: stretch; }
 .hero .actions, .hero .stores { justify-content: center; }
-.hero .btn.try { flex: 1 1 15rem; }
+.btn.try { flex: 1 1 15rem; }
 
 /* The store badges are the stores' own artwork, unaltered (Apple's and Google's badge rules), at
    one height so neither is larger than the other. */
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
-.store { display: block; flex: none; line-height: 0; border-radius: 9px; touch-action: manipulation; transition: transform 0.15s ease; }
-.store:hover { transform: translateY(-1px); }
+.store { display: block; flex: none; line-height: 0; border-radius: 9px; touch-action: manipulation; }
 .store img { display: block; width: auto; height: 52px; }
 
 /* "Coming soon", for a store link that isn't live yet. */
@@ -297,7 +291,7 @@ dialog.soon::backdrop { background: rgba(12, 7, 18, 0.6); }
 dialog.soon h2 { margin: 0 0 0.4rem; font-size: 1.5rem; }
 dialog.soon p { color: var(--ink-dim); margin: 0 0 1.25rem; }
 dialog.soon .btn { min-width: 8rem; }
-.hero .hero-more a { color: var(--crane-lit); font-family: var(--display); font-weight: 600; letter-spacing: 0.02em; }
+.hero .hero-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--crane-lit); font-family: var(--display); font-weight: 600; letter-spacing: 0.02em; }
 .hero-art { position: relative; justify-self: center; width: min(380px, 100%); z-index: 1; display: flex; flex-direction: column-reverse; }
 .hero-art canvas { display: block; width: 100%; height: auto; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
 .hero-art canvas:focus-visible { outline-color: var(--crane-lit); }
@@ -322,8 +316,7 @@ dialog.soon .btn { min-width: 8rem; }
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; gap: 0; text-align: center; }
   .hero-copy { padding: 2.5rem 0 1.25rem; }
   .hero-art { width: min(300px, 80vw); }
-  .btn.try { flex: 1 1 15rem; }
-  .get { display: flex; align-items: stretch; }
+  .get { display: flex; }
   .hero .get { align-self: stretch; }
   .stores { justify-content: center; }
   .store img { height: 46px; }   /* both on one line at 360px */
@@ -338,7 +331,6 @@ dialog.soon .btn { min-width: 8rem; }
 /* Box Stack's introduction: the app icon beside its name. */
 .game-title { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 .game-title img { width: 72px; height: 72px; border-radius: 18px; box-shadow: var(--shadow); flex: none; }
-.game-title .tagline { font-family: var(--display); font-weight: 600; color: var(--amber); letter-spacing: 0.04em; margin: 0; }
 
 .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 @media (max-width: 52rem) { .two { grid-template-columns: 1fr; } }
@@ -348,9 +340,24 @@ dialog.soon .btn { min-width: 8rem; }
 .game-intro .two { align-items: center; }
 .game-intro h1 { margin: 0; }
 .game-intro .game-title img { width: 84px; height: 84px; border-radius: 20px; }
-.feature { margin: 0; }
+.feature { margin: 0; justify-self: center; width: min(320px, 78vw); }
 .feature img { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: var(--shadow); }
-.tips { padding-left: 1.2rem; }
+/* Three pictures of the game, each saying one thing about it: across on a big screen, and on a
+   phone a row each, the picture beside its words. */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.25rem); }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.shots figcaption { margin-top: 1rem; }
+.shots h2 { font-size: 1.3rem; margin: 0 0 0.35rem; }
+.shots p { margin: 0; color: var(--ink-dim); }
+@media (max-width: 40rem) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots figure { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.1rem; align-items: center; }
+  .shots figcaption { margin: 0; }
+}
+.tips-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 4rem; }
+@media (max-width: 40rem) { .tips-row { display: grid; grid-template-columns: minmax(0, 1fr); } }
+.tips { padding-left: 1.2rem; margin-bottom: 0; }
 .tips li { margin: 0.6rem 0; color: var(--ink-dim); }
 .tips strong { color: var(--ink); }
 /* ------------------------------------------------------------------ the Play page
@@ -368,8 +375,7 @@ dialog.soon .btn { min-width: 8rem; }
   padding: 11px;
   border-radius: 44px;
   background: linear-gradient(145deg, #2d2638, #0f0b15);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px rgba(20, 8, 30, 0.35),
-              0 0 90px rgba(224, 168, 60, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px rgba(20, 8, 30, 0.35);
 }
 .phone-screen {
   position: relative;
@@ -407,12 +413,6 @@ dialog.soon .btn { min-width: 8rem; }
   box-shadow: var(--shadow);
 }
 
-.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-@media (max-width: 52rem) { .points { grid-template-columns: 1fr; } }
-.points .card { box-shadow: none; }
-.points h3 { font-size: 1.12rem; }
-.points p { margin: 0; color: var(--ink-dim); font-size: 0.97rem; }
-
 .mail {
   display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
   background: var(--panel); border: 1px solid var(--rule); border-radius: 14px;
@@ -436,11 +436,8 @@ dialog.soon .btn { min-width: 8rem; }
 .page ul { padding-left: 1.2rem; }
 .page li { margin: 0.35rem 0; }
 
-.faq { display: grid; gap: 0.7rem; margin-top: 1rem; }
-.faq details {
-  background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius);
-  padding: 0 1.2rem;
-}
+.faq { margin-top: 0.5rem; border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
 .faq summary {
   cursor: pointer; list-style: none; padding: 1rem 0;
   font: 600 1.08rem/1.35 var(--display);
@@ -487,13 +484,6 @@ dialog.soon .btn { min-width: 8rem; }
 .foot .made { display: flex; align-items: center; gap: 0.75rem; line-height: 1.45; }
 .foot .made .studio-mark { width: 84px; color: var(--ink); }
 @media (max-width: 40rem) { .foot .wrap { flex-direction: column; align-items: flex-start; } }
-
-/* ------------------------------------------------------------------ reveal
-   Sections rise into place as they arrive. Only when scripts run and motion is welcome: without
-   either, everything is simply there. */
-.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.js [data-reveal].shown { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
 /* ------------------------------------------------------------ box-stack/colours/
    The colour vote: one screen, always at night like the game in it. Where you are and the three
@@ -678,7 +668,7 @@ button.link[hidden] { display: none; }
 
 /* Buttons on the stage are the night's, whatever the visitor's own setting. */
 .colours .btn { background: var(--panel); color: var(--ink); border-color: var(--rule); }
-.colours .btn.primary { color: #16181d; border-color: transparent; background: linear-gradient(180deg, var(--crane-lit), var(--crane) 55%); }
+.colours .btn.primary { color: #16181d; background: var(--crane); }
 .colours .btn.small { min-height: 48px; padding: 0.4rem 0.8rem; font-size: 0.92rem; }
 .colours .btn[hidden] { display: none; }
 
