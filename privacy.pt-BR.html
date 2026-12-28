@@ -109,17 +109,17 @@
     <li>o nome que o aplicativo inventou para você, como HappyMoonOtter, e os nomes inventados que você tenha tido antes dele</li>
     <li>uma forma codificada (um hash) de uma chave aleatória que o aplicativo cria para você, que é como o ranking reconhece você. Ela não é o seu identificador de publicidade e não identifica o seu aparelho</li>
     <li>sua melhor pontuação no Clássico, quando você a alcançou e quando entrou no ranking</li>
-    <li>sobre a torre que rendeu essa pontuação, a altura, as linhas, o número de peças e de segundas chances e o tempo que você passou jogando nela</li>
+    <li>sobre a partida que rendeu essa pontuação, as jogadas que você fez nela, o número de peças e de segundas chances, o tempo que você passou jogando e, depois que ela for verificada, a altura e as linhas da torre</li>
     <li>os números a partir dos quais suas partidas ranqueadas foram geradas, para que nenhuma partida conte duas vezes, e quantas pontuações e mudanças de nome você enviou naquele dia</li>
   </ul>
 
-  <p>Quando uma partida supera sua pontuação no ranking, o aplicativo também envia as jogadas que você fez nela, para que a pontuação possa ser verificada refazendo essas jogadas. Nós não armazenamos as jogadas.</p>
+  <p>Quando uma partida supera sua pontuação no ranking, o aplicativo envia a nova pontuação com as jogadas que você fez nessa partida, para que possamos verificar a pontuação refazendo essas jogadas, na hora ou mais tarde. Guardamos somente as jogadas da sua melhor partida no ranking.</p>
 
   <p><strong>Seu nome, sua pontuação e sua posição ficam visíveis para todos que abrem o ranking.</strong> Nada mais sobre você é mostrado a eles. Podemos ocultar uma pontuação que pareça ser falsa.</p>
 
   <p>O aplicativo também pede ao nosso servidor nomes que não estejam em uso, antes de você decidir, e envia a ele os nomes que você busca e os nomes dos jogadores que você fixa, para consultá-los. O ranking não armazena essas solicitações. Como qualquer servidor, o nosso recebe seu endereço IP em cada uma delas, e a Cloudflare, que o hospeda, pode guardar registros técnicos das solicitações, incluindo esse endereço, por até 7 dias. O ranking em si não armazena o endereço: para limitar quantos jogadores uma mesma conexão pode criar, ele guarda uma forma codificada do endereço quando você entra e a apaga depois que o dia termina e outro jogador entra.</p>
 
-  <p>Usamos essas informações somente para manter o ranking funcionando e justo. Não as vendemos, não as usamos para publicidade nem as fornecemos aos provedores da seção 2 para as finalidades deles. O ranking é hospedado pela <strong>Cloudflare</strong>, e as pontuações são verificadas no <strong>Google Cloud</strong>, nos Estados Unidos, que recebe as jogadas sem o seu nome. Os dois processam essas informações em nosso nome; veja a <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Política de Privacidade da Cloudflare</a> e o <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Aviso de Privacidade do Google Cloud</a>.</p>
+  <p>Usamos essas informações somente para manter o ranking funcionando e justo. Não as vendemos, não as usamos para publicidade nem as fornecemos aos provedores da seção 2 para as finalidades deles. O ranking é hospedado pela <strong>Cloudflare</strong>. Quando verificamos uma pontuação, fazemos isso no <strong>Google Cloud</strong>, nos Estados Unidos, que recebe as jogadas sem o seu nome. Os dois processam essas informações em nosso nome; veja a <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Política de Privacidade da Cloudflare</a> e o <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Aviso de Privacidade do Google Cloud</a>.</p>
 
   <p>Você pode sair a qualquer momento em <strong>Configurações → Sair do Ranking Mundial</strong>, o que apaga do ranking tudo o que foi citado acima. Cópias podem permanecer nos backups automáticos do banco de dados por até 30 dias.</p>
 

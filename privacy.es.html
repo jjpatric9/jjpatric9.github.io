@@ -109,17 +109,17 @@
     <li>el nombre que la aplicación inventó para ti, como HappyMoonOtter, y los nombres inventados que hayas tenido antes</li>
     <li>una forma codificada (un hash) de una clave aleatoria que la aplicación crea para ti, que es como te reconoce la clasificación. No es tu identificador de publicidad y no identifica tu dispositivo</li>
     <li>tu mejor puntuación en Clásico, cuándo la alcanzaste y cuándo te uniste</li>
-    <li>de la torre que la consiguió, su altura, sus filas, el número de piezas y de veces que tuviste otro intento, y el tiempo que pasaste jugándola</li>
+    <li>de la partida que la consiguió, las jugadas que hiciste en ella, el número de piezas y de veces que tuviste otro intento, el tiempo que pasaste jugándola y, una vez comprobada, la altura y las filas de la torre</li>
     <li>los números a partir de los cuales se repartieron las piezas de tus partidas clasificadas, para que ninguna partida cuente dos veces, y cuántas puntuaciones y cuántos cambios de nombre has enviado ese día</li>
   </ul>
 
-  <p>Cuando una partida supera tu puntuación en la clasificación, la aplicación también envía las jugadas que hiciste en ella, para que se pueda comprobar la puntuación volviendo a jugarlas. No guardamos las jugadas.</p>
+  <p>Cuando una partida supera tu puntuación en la clasificación, la aplicación envía la nueva puntuación con las jugadas que hiciste en esa partida, para que podamos comprobar la puntuación volviendo a jugarlas, en ese momento o más adelante. Solo guardamos las jugadas de tu mejor partida clasificada.</p>
 
   <p><strong>Tu nombre, tu puntuación y tu puesto son visibles para cualquiera que abra la clasificación.</strong> No se le muestra nada más sobre ti. Podemos ocultar una puntuación que parezca falsa.</p>
 
   <p>La aplicación también pide a nuestro servidor nombres sin usar antes de que decidas, y le envía los nombres que buscas y los nombres de los jugadores que fijas, para consultarlos. La clasificación no guarda estas solicitudes. Como cualquier servidor, el nuestro recibe tu dirección IP con cada una, y Cloudflare, que lo aloja, puede conservar registros técnicos de las solicitudes, incluida esa dirección, durante un máximo de 7 días. La clasificación en sí no guarda la dirección: para limitar cuántos jugadores puede crear una misma conexión, conserva una forma codificada de ella cuando te unes, y la elimina cuando ha terminado el día y se une otro jugador.</p>
 
-  <p>Usamos esta información solo para gestionar la clasificación y mantenerla justa. No la vendemos, no la usamos para publicidad ni la damos a los proveedores de la sección 2 para sus propios fines. La clasificación está alojada en <strong>Cloudflare</strong>, y las puntuaciones se comprueban en <strong>Google Cloud</strong>, en Estados Unidos, que recibe las jugadas sin tu nombre. Ambos la tratan por cuenta nuestra; consulta la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Política de Privacidad de Cloudflare</a> y el <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Aviso de Privacidad de Google Cloud</a>.</p>
+  <p>Usamos esta información solo para gestionar la clasificación y mantenerla justa. No la vendemos, no la usamos para publicidad ni la damos a los proveedores de la sección 2 para sus propios fines. La clasificación está alojada en <strong>Cloudflare</strong>. Cuando comprobamos una puntuación, lo hacemos en <strong>Google Cloud</strong>, en Estados Unidos, que recibe las jugadas sin tu nombre. Ambos la tratan por cuenta nuestra; consulta la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Política de Privacidad de Cloudflare</a> y el <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Aviso de Privacidad de Google Cloud</a>.</p>
 
   <p>Puedes salir en cualquier momento en <strong>Ajustes → Salir de la clasificación mundial</strong>, lo que elimina de la clasificación todo lo anterior. Pueden quedar copias en las copias de seguridad automáticas de la base de datos durante un máximo de 30 días.</p>
 

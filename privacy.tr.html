@@ -109,17 +109,17 @@
     <li>uygulamanın sizin için uydurduğu, HappyMoonOtter gibi bir ad ve ondan önce sahip olduğunuz uydurma adlar</li>
     <li>uygulamanın sizin için oluşturduğu rastgele bir anahtarın kodlanmış biçimi (hash); sıralama sizi bununla tanır. Bu, reklam kimliğiniz değildir ve cihazınızı tanımlamaz</li>
     <li>en yüksek Klasik puanınız, bu puana ne zaman ulaştığınız ve sıralamaya ne zaman katıldığınız</li>
-    <li>bu puanı kazandıran kulenin yüksekliği, sıraları, parça ve ikinci şans sayısı ve o kuleyi oynayarak geçirdiğiniz süre</li>
+    <li>bu puanı kazandıran oyunda yaptığınız hamleler, parça ve ikinci şans sayısı, o oyunu oynayarak geçirdiğiniz süre ve, puan denetlendikten sonra, kulenin yüksekliği ile sıraları</li>
     <li>hiçbir oyunun iki kez sayılmaması için, sıralamaya giren oyunlarınızda parçaların dağıtımını belirleyen sayılar ve o gün kaç puan ve ad değişikliği gönderdiğiniz</li>
   </ul>
 
-  <p>Bir oyun sıralamadaki puanınızı geçtiğinde uygulama, puanın hamleler yeniden oynatılarak denetlenebilmesi için o oyunda yaptığınız hamleleri de gönderir. Hamleleri saklamayız.</p>
+  <p>Bir oyun sıralamadaki puanınızı geçtiğinde uygulama, yeni puanı o oyunda yaptığınız hamlelerle birlikte gönderir; böylece hamleleri yeniden oynatarak puanı o anda veya daha sonra denetleyebiliriz. Yalnızca sıralamadaki en iyi oyununuzun hamlelerini saklarız.</p>
 
   <p><strong>Adınız, puanınız ve yeriniz, sıralamayı açan herkes tarafından görülebilir.</strong> Onlara sizinle ilgili başka hiçbir şey gösterilmez. Gerçek dışı görünen bir puanı gizleyebiliriz.</p>
 
   <p>Uygulama ayrıca siz karar vermeden önce sunucumuzdan kullanılmayan adlar ister; aradığınız adları ve sabitlediğiniz oyuncuların adlarını da bulunmaları için sunucumuza gönderir. Sıralama bu istekleri saklamaz. Her sunucu gibi bizimki de her istekle birlikte IP adresinizi alır ve sunucuyu barındıran Cloudflare, bu adres dâhil olmak üzere isteklerin teknik günlüklerini en fazla 7 gün tutabilir. Sıralamanın kendisi adresi saklamaz: bir bağlantının kaç oyuncu oluşturabileceğini sınırlamak için siz katıldığınızda adresin kodlanmış bir biçimini tutar ve gün bitip başka bir oyuncu katıldığında bunu siler.</p>
 
-  <p>Bu bilgileri yalnızca sıralamayı işletmek ve adil tutmak için kullanırız. Bunları satmayız, reklam için kullanmayız ve kendi amaçları için kullanmaları üzere 2. bölümdeki sağlayıcılara vermeyiz. Sıralama <strong>Cloudflare</strong> tarafından barındırılır; puanlar ise Amerika Birleşik Devletleri’nde, hamleleri adınız olmadan alan <strong>Google Cloud</strong> üzerinde denetlenir. Her ikisi de bu bilgileri bizim adımıza işler; bkz. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Gizlilik Politikası</a> ve <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Google Cloud Gizlilik Bildirimi</a>.</p>
+  <p>Bu bilgileri yalnızca sıralamayı işletmek ve adil tutmak için kullanırız. Bunları satmayız, reklam için kullanmayız ve kendi amaçları için kullanmaları üzere 2. bölümdeki sağlayıcılara vermeyiz. Sıralama <strong>Cloudflare</strong> tarafından barındırılır. Bir puanı denetlediğimizde bunu Amerika Birleşik Devletleri’nde, hamleleri adınız olmadan alan <strong>Google Cloud</strong> üzerinde yaparız. Her ikisi de bu bilgileri bizim adımıza işler; bkz. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Gizlilik Politikası</a> ve <a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">Google Cloud Gizlilik Bildirimi</a>.</p>
 
   <p><strong>Ayarlar → Dünya Sıralaması’ndan ayrıl</strong> ile istediğiniz zaman ayrılabilirsiniz; bu, yukarıdakilerin tamamını sıralamadan siler. Kopyalar, veritabanının otomatik yedeklerinde en fazla 30 gün kalabilir.</p>
 

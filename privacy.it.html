@@ -109,17 +109,17 @@
     <li>il nome che l’app ha inventato per te, come HappyMoonOtter, e gli eventuali nomi inventati che hai avuto prima di quello</li>
     <li>una forma codificata (un hash) di una chiave casuale che l’app crea per te, grazie alla quale la classifica ti riconosce. Non è il tuo identificativo pubblicitario e non identifica il tuo dispositivo</li>
     <li>il tuo miglior punteggio in modalità Classica, quando lo hai raggiunto e quando hai iniziato a partecipare</li>
-    <li>per la torre che lo ha ottenuto, la sua altezza, le sue righe, il numero di pezzi e di seconde chance, e il tempo che hai passato a giocarla</li>
+    <li>per la partita che lo ha ottenuto, le mosse che hai fatto, il numero di pezzi e di seconde chance, il tempo che hai passato a giocarla e, una volta verificato il punteggio, l’altezza e le righe della torre</li>
     <li>i numeri in base ai quali sono stati distribuiti i pezzi delle tue partite in classifica, così che nessuna partita conti due volte, e quanti punteggi e cambi di nome hai inviato quel giorno</li>
   </ul>
 
-  <p>Quando una partita supera il tuo punteggio in classifica, l’app invia anche le mosse che hai fatto in quella partita, così che il punteggio possa essere verificato rigiocandole. Non conserviamo le mosse.</p>
+  <p>Quando una partita supera il tuo punteggio in classifica, l’app invia il nuovo punteggio con le mosse che hai fatto in quella partita, così che possiamo verificare il punteggio rigiocandole, subito o in seguito. Conserviamo solo le mosse della tua migliore partita in classifica.</p>
 
   <p><strong>Il tuo nome, il tuo punteggio e la tua posizione sono visibili a chiunque apra la classifica.</strong> A queste persone non viene mostrato nient’altro su di te. Possiamo nascondere un punteggio che appare falso.</p>
 
   <p>L’app richiede inoltre al nostro server alcuni nomi non utilizzati prima che tu decida, e gli invia i nomi che cerchi e i nomi dei giocatori che fissi, per trovarli. La classifica non conserva queste richieste. Come ogni server, il nostro riceve il tuo indirizzo IP con ciascuna di esse, e Cloudflare, che lo ospita, può conservare registri tecnici delle richieste, compreso quell’indirizzo, per un massimo di 7 giorni. La classifica in sé non conserva l’indirizzo: per limitare il numero di giocatori che una connessione può creare, ne conserva una forma codificata quando inizi a partecipare, e la elimina una volta che la giornata è finita e un altro giocatore inizia a partecipare.</p>
 
-  <p>Usiamo queste informazioni solo per gestire la classifica e mantenerla equa. Non le vendiamo, non le usiamo per la pubblicità e non le diamo ai fornitori indicati nella sezione 2 per le loro finalità. La classifica è ospitata da <strong>Cloudflare</strong>, e i punteggi vengono verificati su <strong>Google Cloud</strong> negli Stati Uniti, che riceve le mosse senza il tuo nome. Entrambi trattano queste informazioni per nostro conto; consulta l’<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">informativa sulla privacy di Cloudflare</a> e l’<a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">informativa sulla privacy di Google Cloud</a>.</p>
+  <p>Usiamo queste informazioni solo per gestire la classifica e mantenerla equa. Non le vendiamo, non le usiamo per la pubblicità e non le diamo ai fornitori indicati nella sezione 2 per le loro finalità. La classifica è ospitata da <strong>Cloudflare</strong>. Quando verifichiamo un punteggio, lo facciamo su <strong>Google Cloud</strong> negli Stati Uniti, che riceve le mosse senza il tuo nome. Entrambi trattano queste informazioni per nostro conto; consulta l’<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">informativa sulla privacy di Cloudflare</a> e l’<a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">informativa sulla privacy di Google Cloud</a>.</p>
 
   <p>Puoi uscirne in qualsiasi momento con <strong>Impostazioni → Esci dalla Classifica mondiale</strong>, che elimina dalla classifica tutto quanto indicato sopra. Alcune copie possono rimanere nei backup automatici del database per un massimo di 30 giorni.</p>
 
