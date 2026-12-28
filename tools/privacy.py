@@ -23,7 +23,7 @@ LANGUAGES = {
 }
 RTL = {"ar"}
 # privacy.html's anchors, by section number, so a link to #website works in every language.
-ANCHORS = {7: "delete", 8: "website", 10: "rights", 11: "contact"}
+ANCHORS = {4: "ranking", 7: "delete", 8: "website", 10: "rights", 11: "contact"}
 
 
 def page_of(tag):
